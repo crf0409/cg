@@ -1,0 +1,12 @@
+PYTORCH_CUDA_ALLOC_CONF=expandable_segments:True
+CUDA_VISIBLE_DEVICES=0,1,2,3 \
+vllm serve /home/siton02/.cache/huggingface/hub/models--openai--gpt-oss-safeguard-120b/snapshots/3c7391182603991a904031244e7822488c67796d/ \
+  --port 8010 \
+  --tensor-parallel-size 4 \
+  --max-model-len 8192 \
+  --max-num-seqs 16 \
+  --gpu-memory-utilization 0.85 \
+  --swap-space 8 \
+  --disable-custom-all-reduce \
+  --served-model-name gpt-oss-safeguard-120b
+  --enable-auto-tool-choice
